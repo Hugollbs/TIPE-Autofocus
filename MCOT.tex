@@ -1,0 +1,111 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+
+% Configuration de la mise en page
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+% Espacement des lignes
+\setstretch{1.25}
+
+% Configuration des titres
+\titleformat{\section}[block]{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}[runin]{\normalsize\bfseries}{\thesubsection}{1em}{}[:]
+\titleformat{\subsubsection}[runin]{\small\bfseries}{\thesubsubsection}{1em}{}[:]
+
+% Configuration de l'en-tête
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Hugo LELABOUSSE}}
+\fancyhead[C]{\textbf{MCOT}}
+\fancyhead[R]{\textbf{MPI}}
+
+% Configuration du pied de page
+\fancyfoot[C]{\thepage}
+
+% Début du document
+\begin{document}
+
+\begin{center}
+    \LARGE \textbf{Etude des Systèmes de Mise au Point des appareils photo}
+\end{center}
+
+\vspace{1cm}
+
+
+Capturer l’instant est un défi pour le reporter comme pour l’amateur. Comprendre le fonctionnement de son appareil photo devient un atout essentiel pour tout passionné, permettant de ne jamais laisser s'échapper le cliché parfait. Maîtriser les outils technologiques est donc la clé d’une photographie réussie.
+
+\vspace{0.5cm}
+
+
+L’étude des autofocus numériques des appareils photo explore la conversion de l’image ainsi que sa transition vers la netteté . Cette analyse met en lumière les mécanismes techniques qui assurent la conversion et l’amélioration continue de chaque prise de vue.
+
+\vspace{1cm}
+
+\noindent \textbf{Positionnement thématique (ETAPE 1) :}
+\begin{itemize}[left=0pt, label=--]
+    \item \textbf{INFORMATIQUE PRATIQUE} (Traitement d'image)
+    \item \textbf{PHYSIQUE ONDULATOIRE} (optique (diffraction, diffusion, dualité onde-corpuscule, interférence, laser, optique
+géométrique)
+\end{itemize}
+
+\vspace{1cm}
+
+\noindent \textbf{Mots-clés (ETAPE 1) :}
+\vspace{0.3cm}
+
+\noindent
+\begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+\textbf{Mots-clés (en français)} & \textbf{Mots-clés (en anglais)} \\
+Autofocus & Autofocus \\
+Lentilles & Lenses \\
+recherche de maximum &  Search for maximum	 \\
+Capteurs d’image & Image sensors \\
+Algorithmes de mise au point & Focusing algorithms \\
+\end{tabular}
+
+\vspace{1cm}
+
+\noindent \textbf{Bibliographie commentée :} \\
+
+La photographie est un domaine exigeant. Le photographe dénote non seulement de par son aptitude à trouver un sujet inspirant, mais surtout à travers son habileté à le sublimer . Il peut compter sur son appareil conçu pour ne pas entraver son art, regorgeant de technologie prête à transgresser le réel. En effet, les appareils photo modernes sont dotés, entre autres, de capteurs comptant des millions de pixels, d’une intelligence logicielle capable de corriger le moindre faux pas, mais aussi, chose parfois moins remarquée par le photographe amateur, d’une capacité d’adaptation instantanée en toute situation.
+\\
+
+Aussi, la capacité d’adaptation des appareils photo est un enjeu technologique de taille pour les constructeurs, si bien que les recherches ainsi entreprises sont discrètes et peu accessibles. L'adaptabilité d'un appareil photo à un environnement repose sur divers critères, notamment la justesse et la fiabilité de son autofocus (AF). Effectivement, même si le photographe est en mesure de calibrer manuellement sa prise de vue pour espérer obtenir une image nette, il est d’usage de se reposer sur l’autofocus pour effectuer cette tâche complexe.
+\\
+
+L’autofocus des appareils photo est apparu dans un premier temps de manière mécanique puis dans un second temps, le développement des autofocus numériques a laissé entrevoir de nombreuses possibilités en matière de perfectionnement de la prise de vue. Ainsi les modèles d’autofocus sont d’autant plus nombreux que le nombre de constructeurs d’appareils photo. Ces modèles sont donc en rivalité mais aussi complémentaires, ils trouvent tous une utilité particulière dans certaines conditions précises. Certains seront plus effectifs dans des zones sombres, tandis que d’autres brilleront sur des sujets très colorés.
+\\
+
+Entreprendre une étude globale de ces différents autofocus représente en ce sens un travail gargantuesque qui aurait pour visée une mise en tension de ceux ci dans différente configurations qui les mettraient à mal , un travail qui eu été effectué par à quelques reprises [1] [2] duquel ressortent  la polyvalence toute particulière de 3 modèles précis d'autofocus dont  :  la variance du laplacien . Je me propose alors dans une première approche de reproduire ce modèle de calcul , puis dans un second temps d'évaluer son efficacité . 
+\\
+
+Les différents systèmes d’autofocus fonctionnent de manière similaire. L’objectif est d’attribuer un score algorithmique à l’image capturée, puis d’optimiser ce score pour obtenir une photo avec une netteté maximale. Le score donné par la variance du Laplacien repose sur des critères liés aux contours. En effet, une image floue est homogène, c’est-à-dire qu’il est difficile de discerner les bords des objets, qui apparaissent comme une teinte de couleurs mélangées. À l’inverse, une image nette se caractérise par des objets dont les contours sont bien définis et précis. Ainsi, la variance du Laplacien permet de quantifier dans quelle mesure une image est dotée d’objets aux contours distincts.
+\\
+
+Dans le cadre de cette étude, nous adopterons une approche originale en établissant un parallèle entre la prise de vue continue d’un appareil photo et la capture vidéo, afin de travailler efficacement avec des programmes Python. Ce lien trouve sa pertinence dans le fait que, tout comme l’autofocus cherche à identifier le point de mise au point optimal, une vidéo permet de repérer la frame la plus nette. Ce principe novateur sera d’autant plus précieux lors de l’évaluation de la fiabilité du modèle, car il permettra de vérifier si les résultats obtenus par les programmes sont en adéquation avec le choix fait par l’appareil.
+
+
+
+\vspace{0.5cm}
+
+\noindent \textbf{Problématique retenue :} \\
+
+Comment optimiser les performances des systèmes autofocus des appareils photo pour garantir une netteté rapide et précise dans des conditions variées ?
+
+\vspace{0.5cm}
+
+\noindent \textbf{Objectifs du TIPE :}
+\begin{itemize}[left=0pt, label=--]
+	\item Évaluer l’efficacité des systèmes de mise au point 
+    \item Étude contextuelle d’un modèle particulier d’autofocus : la variance du laplacien.
+\end{itemize}
+
+\vspace{1cm}
+
+\end{document}
