@@ -15,6 +15,7 @@ Les scripts ici ne contiennent ni le seuil de tolérance ni la pondération gaus
 |---|---|
 | `score_image.py` | score de netteté d'une image, avec un seuil flou / net |
 | `analyse_video.py` | courbe du score sur une vidéo et 3 images les plus nettes |
+| `analyse_dossier.py` | même analyse sur toutes les vidéos d'un dossier |
 | `frame_la_plus_nette.py` | extrait l'image la plus nette d'une vidéo |
 | `comparaison_scores.py` | Laplacien, carré du gradient et variance normalisée |
 | `carte_thermique.py` | carte thermique du Laplacien |
